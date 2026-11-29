@@ -1,12 +1,14 @@
 # cv-template
 
-A simple CV template written in [Typst](https://typst.app).
+A simple CV and cover letter template written in [Typst](https://typst.app).
 
 - `template.typ`:
   - `cv` – setup, header, and section styling;
   - `contact` – component for icon + text + anchor;
   - `entry[...]` – a dated item (job, degree, training) with bullet points
+  - `letter` – cover letter with the same header; optional `salutation`, `closing` and `signature`
 - `cv.typ` – example CV (placeholder)
+- `cover-letter.typ` – example cover letter (placeholder)
 - `icons/` – [Lucide](https://lucide.dev) contact icons (ISC licence)
 - `typst.toml` – package manifest, so the template can be imported from other repos
 
@@ -14,7 +16,7 @@ A simple CV template written in [Typst](https://typst.app).
 
 Install the Typst CLI, edit `cv.typ` and build with `typst compile cv.typ`.
 
-This will create a `cv.pdf` in this folder.
+This will create a `cv.pdf` in this folder. The same goes for `cover-letter.typ`.
 
 You may need to install the font ([Lato](https://www.latofonts.com), SIL OFL 1.1), if you do not have it.
 
@@ -31,10 +33,10 @@ In the other repo's `flake.nix`:
 }
 ```
 
-Then in its `cv.typ`:
+Then in its `cv.typ` (or cover letter):
 
 ```typ
-#import "@local/cv-template:0.1.0": contact, cv, entry
+#import "@local/cv-template:0.1.0": contact, cv, entry, letter
 ```
 
 The import version must match `version` in `typst.toml`.

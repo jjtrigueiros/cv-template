@@ -23,6 +23,13 @@
   ),
 )
 
+// Name and contact line, shared by the CV and the cover letter
+#let _header(name, contacts) = {
+  text(size: 21pt, weight: "bold", upper(name))
+  v(0.5em)
+  text(size: 11pt, fill: muted, contacts.join([ | ]))
+}
+
 // Main page layout
 #let cv(
   name: "",
@@ -47,12 +54,39 @@
     #rule(16.3pt)#h(4.5pt)#text(size: 11.5pt, weight: "bold", fill: accent, it.body)#h(4.5pt)#rule(1fr)
   ]
 
-  text(size: 21pt, weight: "bold", upper(name))
-  v(0.5em)
-  text(size: 11pt, fill: muted, contacts.join([ | ]))
+  _header(name, contacts)
   v(-0.3em)
 
   body
+}
+
+// Cover letter layout: same header as the CV, followed by a rule and the letter.
+// Paragraphs of `body` go between the salutation and the closing.
+#let letter(
+  name: "",
+  contacts: (),
+  salutation: [Dear Hiring Manager,],
+  closing: [Best regards,],
+  signature: none,
+  body,
+) = {
+  set document(title: name + " – Cover Letter", author: name)
+  set page(paper: "a4", margin: (x: 2.5cm, top: 2.5cm, bottom: 2.5cm))
+  set text(font: font, size: 11pt, lang: "en")
+  set par(justify: true, leading: 0.65em, spacing: 1.2em)
+
+  _header(name, contacts)
+  v(0.6em)
+  line(length: 100%, stroke: 0.6pt + rule-color)
+  v(1.6em)
+
+  salutation
+  parbreak()
+  body
+  v(1.2em)
+  closing
+  parbreak()
+  if signature != none { signature } else { name }
 }
 
 // A contact item for the header
