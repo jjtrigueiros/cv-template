@@ -1,7 +1,7 @@
 #let accent = rgb("#017484")
 #let muted = rgb("#5e6b6e")
 #let rule-color = rgb("#b3bec0")
-#let font = "TeX Gyre Heros"
+#let font = "Lato"
 
 #let _icon-files = (
   linkedin: "icons/linkedin.svg",

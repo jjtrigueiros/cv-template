@@ -47,7 +47,7 @@
             ];
 
             # Pin fonts to nixpkgs so the PDF renders identically on any machine.
-            TYPST_FONT_PATHS = "${pkgs.gyre-fonts}/share/fonts";
+            TYPST_FONT_PATHS = "${pkgs.lato}/share/fonts";
             TYPST_IGNORE_SYSTEM_FONTS = "true";
             # Makes `#import "@local/cv-template:<version>"` resolve to this flake.
             TYPST_PACKAGE_PATH = "${self.packages.${system}.default}";

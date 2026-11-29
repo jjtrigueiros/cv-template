@@ -16,7 +16,7 @@ Install the Typst CLI, edit `cv.typ` and build with `typst compile cv.typ`.
 
 This will create a `cv.pdf` in this folder.
 
-You may need to install the font, if you do not have it.
+You may need to install the font ([Lato](https://www.latofonts.com), SIL OFL 1.1), if you do not have it.
 
 ## Using the template from another repo
 
