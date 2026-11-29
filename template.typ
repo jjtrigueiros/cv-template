@@ -72,6 +72,3 @@
   #v(0.35em)
   #body
 ]
-
-// Bold suffix for a bullet, e.g. `- Maintained a project #stack[Python, SQL]`.
-#let stack(items) = [ – *#items*]
