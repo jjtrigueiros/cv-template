@@ -1,6 +1,6 @@
-#let accent = rgb("#45818e")
-#let muted = rgb("#666666")
-#let rule-color = rgb("#b7b7b7")
+#let accent = rgb("#017484")
+#let muted = rgb("#5e6b6e")
+#let rule-color = rgb("#b3bec0")
 #let font = "TeX Gyre Heros"
 
 #let _icon-files = (
@@ -31,7 +31,7 @@
 ) = {
   set document(title: name + " – CV", author: name)
   set page(paper: "a4", margin: (x: 1.4cm, top: 1.4cm, bottom: 1.2cm))
-  set text(font: font, size: 9.5pt, lang: "en")
+  set text(font: font, size: 10pt, lang: "en")
   set par(leading: 0.68em, spacing: 0.68em)
   set list(
     marker: box(height: 0.65em, align(horizon, square(size: 0.28em, fill: black))),
@@ -40,10 +40,11 @@
     spacing: 0.68em,
   )
 
-  show heading.where(level: 1): it => block(above: 1.7em, below: 1.1em)[
-    #text(size: 11.5pt, weight: "bold", fill: accent, it.body)
-    #v(-0.55em)
-    #line(length: 100%, stroke: 0.6pt + rule-color)
+  // Heading with an inline rule. Left bar + gap = bullet text indent at 10pt
+  // (0.4em + 0.28em marker + 1.4em = 20.8pt), so titles align with bullet text.
+  show heading.where(level: 1): it => block(above: 1.2em, below: 0.8em)[
+    #let rule(width) = box(width: width, move(dy: -0.3em, line(length: 100%, stroke: 0.6pt + rule-color)))
+    #rule(16.3pt)#h(4.5pt)#text(size: 11.5pt, weight: "bold", fill: accent, it.body)#h(4.5pt)#rule(1fr)
   ]
 
   text(size: 21pt, weight: "bold", upper(name))
@@ -67,7 +68,7 @@
   org: "",
   date: "",
   body,
-) = block(above: 2.1em, breakable: false)[
+) = block(above: 1.2em, breakable: false)[
   #text(size: 10pt)[*#title* | #org #h(1fr) #date]
   #v(0.35em)
   #body
